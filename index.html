@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Feliz Cumpleaños Roblox</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fuentes tipo gamer -->
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --roblox-blue: #00c4ff;
+            --roblox-yellow: #ffd739;
+            --roblox-green: #00d26a;
+            --roblox-dark: #050816;
+            --roblox-card: #0b1220;
+            --roblox-text: #f9fafb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--roblox-text);
+            background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+            overflow-x: hidden;
+        }
+
+        /* Fondo animado tipo mundo Roblox */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 0% 0%, rgba(0, 196, 255, 0.22), transparent 55%),
+                        radial-gradient(circle at 100% 0%, rgba(0, 210, 106, 0.24), transparent 55%),
+                        radial-gradient(circle at 0% 100%, rgba(255, 215, 57, 0.24), transparent 55%);
+            mix-blend-mode: screen;
+            opacity: 0.9;
+            animation: float-bg 18s ease-in-out infinite alternate;
+            z-index: -3;
+        }
+
+        @keyframes float-bg {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            100% {
+                transform: translate3d(0, -20px, 0) scale(1.05);
+            }
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: -2;
+        }
+
+        /* Layout principal */
+        .page {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 1rem 0 2rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .tag-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--roblox-green);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+        }
+
+        .title {
+            margin-top: 1.2rem;
+            font-family: "Bungee", system-ui;
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e5e7eb;
+            text-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .title span {
+            display: inline-block;
+            padding: 0.1em 0.25em;
+            background: linear-gradient(135deg, var(--roblox-yellow), var(--roblox-green));
+            color: #020617;
+            border-radius: 0.35rem;
+            transform: skewX(-6deg);
+            box-shadow: 0 0.35rem 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .subtitle {
+            margin-top: 0.7rem;
+            font-size: 0.98rem;
+            color: #cbd5f5;
+            max-width: 520px;
+            margin-inline: auto;
+        }
+
+        /* Tarjeta principal */
+        .card {
+            margin-top: 1rem;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 50%),
+                        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.22), transparent 50%),
+                        var(--roblox-card);
+            border-radius: 1.75rem;
+            padding: 1.3rem;
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            box-shadow:
+                0 25px 60px rgba(15, 23, 42, 0.9),
+                0 0 0 1px rgba(15, 23, 42, 1);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.1fr);
+            gap: 1.4rem;
+        }
+
+        @media (max-width: 840px) {
+            .card {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 1.1rem;
+            }
+        }
+
+        .photo-wrap {
+            position: relative;
+            border-radius: 1.4rem;
+            overflow: hidden;
+            background: radial-gradient(circle at top, #38bdf8, #0f172a);
+            border: 2px solid rgba(148, 163, 184, 0.75);
+            box-shadow:
+                0 20px 40px rgba(15, 23, 42, 0.95),
+                0 0 25px rgba(56, 189, 248, 0.6);
+            transform: translateY(0);
+            animation: float-card 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-card {
+            0% {
+                transform: translateY(0) rotate(-0.6deg);
+            }
+            100% {
+                transform: translateY(-12px) rotate(0.6deg);
+            }
+        }
+
+        .photo-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(120deg, rgba(34, 197, 94, 0.18), transparent),
+                radial-gradient(circle at 20% 0, rgba(56, 189, 248, 0.28), transparent 60%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+        }
+
+        .photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(1.2) contrast(1.05);
+        }
+
+        .photo-label {
+            position: absolute;
+            inset: auto 12px 12px 12px;
+            display: inline-flex;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            font-size: 0.8rem;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .photo-label span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--roblox-yellow);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+        }
+
+        /* Texto */
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .content h2 {
+            font-family: "Bungee", system-ui;
+            font-size: 1.4rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #e5e7eb;
+        }
+
+        .content h2 span {
+            color: var(--roblox-yellow);
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+        }
+
+        .message {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+
+        .message strong {
+            color: var(--roblox-yellow);
+        }
+
+        .list {
+            margin-top: 0.4rem;
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .list li {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.18rem;
+        }
+
+        .list li::before {
+            content: "■";
+            font-size: 0.9rem;
+            color: var(--roblox-green);
+        }
+
+        .footer-note {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: #cbd5f5;
+            opacity: 0.9;
+        }
+
+        .btn-row {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .btn-blocky {
+            position: relative;
+            padding: 0.55rem 1.2rem;
+            border-radius: 0.65rem;
+            border: none;
+            cursor: pointer;
+            font-family: "Bungee", system-ui;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 0.8rem;
+            background: linear-gradient(135deg, var(--roblox-green), #22c55e);
+            color: #020617;
+            box-shadow:
+                0 10px 0 #15803d,
+                0 20px 35px rgba(22, 163, 74, 0.7);
+            transform: translateY(0);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        }
+
+        .btn-blocky.secondary {
+            background: linear-gradient(135deg, var(--roblox-blue), #38bdf8);
+            box-shadow:
+                0 10px 0 #075985,
+                0 20px 35px rgba(59, 130, 246, 0.7);
+        }
+
+        .btn-blocky:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+        }
+
+        .btn-blocky:active {
+            transform: translateY(3px);
+            box-shadow:
+                0 4px 0 rgba(15, 23, 42, 0.9),
+                0 8px 25px rgba(15, 23, 42, 0.9);
+        }
+
+        footer {
+            margin-top: 2.2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        /* Cubos "Roblox" flotando */
+        .cube {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border-radius: 0.35rem;
+            background: linear-gradient(135deg, var(--roblox-yellow), var(--roblox-blue));
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+            opacity: 0.9;
+            z-index: -1;
+            animation: cube-float 14s linear infinite;
+        }
+
+        @keyframes cube-float {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(40px, -110vh, 0) rotate(260deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="page">
+        <header>
+            <div class="tag">
+                <span class="tag-dot"></span>
+                <span>Nivel desbloqueado · Cumpleaños Roblox</span>
+            </div>
+            <h1 class="title">
+                ¡Feliz Cumple, <span>Campeón</span>!
+            </h1>
+            <p class="subtitle">
+                Hoy subes de nivel en la vida como en tu juego favorito.  
+                Esta página es solo para ti, para celebrar todas tus aventuras y las que vienen.
+            </p>
+        </header>
+
+        <main>
+            <section class="card">
+                <!-- FOTO DEL CUMPLEAÑERO -->
+                <div class="photo-wrap">
+                    <!-- Cambia la ruta por la de tu imagen: -->
+                    <img src="img/cumple-roblox.png" alt="Foto de cumpleaños estilo Roblox" />
+                    <div class="photo-label">
+                        <span></span>
+                        <p>Mundo desbloqueado: <strong>Cumpleaños</strong></p>
+                    </div>
+                </div>
+
+                <!-- MENSAJE -->
+                <div class="content">
+                    <div>
+                        <h2>¡Feliz cumpleaños, <span>pequeño héroe</span>! 🎮</h2>
+                        <p class="message">
+                            Hoy subes de nivel como cuando pasas a un nuevo mapa en Roblox.
+                            Cada año desbloqueas más <strong>valentía</strong>, más <strong>creatividad</strong>
+                            y un corazón aún más gigante. 💚  
+                            <br /><br />
+                            Deseo que este nuevo año venga lleno de:
+                        </p>
+                        <ul class="list">
+                            <li>Misiones épicas y risas interminables.</li>
+                            <li>Amigos leales para todas tus aventuras.</li>
+                            <li>Salud, fuerza y energía para cumplir tus sueños.</li>
+                            <li>Sorpresas que brillen más que todos los Robux del mundo.</li>
+                        </ul>
+                        <p class="footer-note">
+                            Pase lo que pase, recuerda: eres el protagonista de tu historia,
+                            y tu familia es tu mejor equipo, siempre en tu party apoyándote.
+                        </p>
+                    </div>
+
+                    <div class="btn-row">
+                        <button class="btn-blocky">
+                            🎂 ¡Feliz Cumpleaños!
+                        </button>
+                        <button class="btn-blocky secondary" onclick="playWish()">
+                            ▶ Reproducir Mensaje
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Hecho con ❤️ y muchos bloques al estilo Roblox.
+        </footer>
+    </div>
+
+    <script>
+        // Mini "audio" simbólico (puedes cambiar por audio real si quieres)
+        function playWish() {
+            alert("¡Feliz cumpleaños, campeón! Que todos tus mundos se llenen de alegría y aventuras. 🎉");
+        }
+
+        // Generar cubos flotantes estilo Roblox
+        function spawnCubes() {
+            const total = 40;
+            for (let i = 0; i < total; i++) {
+                const cube = document.createElement("div");
+                cube.className = "cube";
+                const size = 10 + Math.random() * 18;
+                cube.style.width = size + "px";
+                cube.style.height = size + "px";
+                cube.style.left = Math.random() * 100 + "vw";
+                cube.style.bottom = (-10 - Math.random() * 30) + "vh";
+                cube.style.animationDelay = (Math.random() * 12) + "s";
+                cube.style.opacity = 0.4 + Math.random() * 0.6;
+                document.body.appendChild(cube);
+            }
+        }
+
+        spawnCubes();
+    </script>
+</body>
+</html>
